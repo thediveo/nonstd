@@ -31,11 +31,20 @@ var _ = Describe("sets", func() {
 		s := New(42)
 		s.Add(666)
 		Expect(s.String()).To(SatisfyAny(
-			Equal("[42 666]"),
-			Equal("[666 42]")))
+			Equal("{42, 666}"),
+			Equal("{666, 42}")))
 
 		s.Delete(666)
 		Expect(s.Elements()).To(ConsistOf(42))
+	})
+
+	It("adds and removes elemens", func() {
+		s := New(42)
+		s.Add(666)
+		Expect(s.Contains(666)).To(BeTrue())
+		s.Delete(42)
+		Expect(s.Contains(42)).To(BeFalse())
+		Expect(s.Contains(666)).To(BeTrue())
 	})
 
 })
